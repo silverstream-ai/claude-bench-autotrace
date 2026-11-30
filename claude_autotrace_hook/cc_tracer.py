@@ -107,7 +107,8 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    logging.basicConfig(filename="ss_claude_trace_hook.log", level=logging.INFO)
+    # In this repo, not in the session's working directory (where it would litter every project).
+    logging.basicConfig(filename=ENV_FILE.parent / "ss_claude_trace_hook.log", level=logging.INFO)
     try:
         main()
     except Exception:
